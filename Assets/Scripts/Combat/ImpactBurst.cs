@@ -12,6 +12,7 @@ namespace ATM.Gameplay
 
         public void Show(Vector2 position, float radius)
         {
+            RunAudio.Play(Cue.Blast, .32f, .15f);
             idle ??= new Stack<ImpactBurst>();
             ImpactBurst fx = null;
             while (idle.Count > 0 && fx == null) fx = idle.Pop();

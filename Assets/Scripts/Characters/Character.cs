@@ -32,7 +32,12 @@ namespace ATM.Gameplay
 
             float barrier = stats.Barrier;
             float applied = stats.ApplyDamage(damage);
-            if (applied > 0 || barrier > stats.Barrier) flash?.Pulse();
+            if (applied > 0 || barrier > stats.Barrier)
+            {
+                flash?.Pulse();
+                if (this is Player) RunAudio.Play(Cue.Hurt, .38f, .23f);
+                else if (IsAlive) RunAudio.Play(Cue.Impact, .17f, .09f);
+            }
             if (applied > 0 && this is Player && Camera.main != null && Camera.main.TryGetComponent(out SmoothCameraFollow camera))
                 camera.Pulse();
             if (!IsAlive)

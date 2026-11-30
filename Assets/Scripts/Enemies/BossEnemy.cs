@@ -65,6 +65,7 @@ namespace ATM.Gameplay
                     chargeStart = Body.position;
                     Body.linearVelocity = Vector2.zero;
                     move = Move.Warn;
+                    RunAudio.Play(Cue.BossWarn, .35f);
                     timer = warningTime;
                     visual.color = pattern == Move.Charge ? new Color(1,.64f,.38f) : new Color(1,.36f,.35f);
                     if (pattern == Move.Stomp) runner = Target.GetComponent<PlayerController>();
@@ -80,6 +81,8 @@ namespace ATM.Gameplay
                     visual.transform.localScale = artScale;
                     visual.color = Color.white;
                     move = pattern;
+                    if (move == Move.Stomp) RunAudio.Play(Cue.Stomp, .46f);
+                    if (move == Move.Charge) RunAudio.Play(Cue.Rush, .39f);
                     timer = pattern == Move.Charge ? chargeRange / chargeSpeed : pattern == Move.Volley ? .45f : stompDuration;
                     if (pattern == Move.Volley) FireCircle(0);
                     stompHit = false;
@@ -134,6 +137,7 @@ namespace ATM.Gameplay
 
         private void FireCircle(float offset)
         {
+            RunAudio.Play(Cue.Volley, .37f);
             for (int i = 0; i < 12; i++)
             {
                 Quaternion angle = Quaternion.Euler(0,0,offset + i * 30);

@@ -53,6 +53,7 @@ namespace ATM.Gameplay
 
         private void Start()
         {
+            RunAudio.Attach(gameObject);
             hud = GetComponent<RunHud>();
             hud.Initialize(this);
             if (player == null || !player.TryGetComponent(out controller))
@@ -129,6 +130,7 @@ namespace ATM.Gameplay
         internal void BuyUpgrade(Training track)
         {
             if (Phase != RunPhase.Menu) return;
+            if (profile.CanBuy(track)) RunAudio.Play(Cue.Card, .28f);
             profile.Buy(track);
             hud.ShowCharacter(profile);
         }
@@ -148,6 +150,8 @@ namespace ATM.Gameplay
             waves.Tick(Time.deltaTime);
             if (!waves.Cleared) return;
             Phase = RunPhase.ChoosingCard;
+            RunAudio.Patrol(.055f);
+            RunAudio.Play(Cue.Clear, .33f);
             RefreshGold();
             SuspendCombat();
             Cards = data.upgrades.Draw(WaveNumber, player.Stats);
@@ -158,6 +162,7 @@ namespace ATM.Gameplay
         {
             Cards = null;
             waves.Begin(number);
+            RunAudio.Patrol(.14f);
             hud.ShowWave(number);
             Phase = RunPhase.Playing;
             controller.enabled = true;
@@ -205,6 +210,7 @@ namespace ATM.Gameplay
         internal void ChooseCard(int index)
         {
             if (Phase != RunPhase.ChoosingCard || index < 0 || index >= Cards.Length) return;
+            RunAudio.Play(Cue.Card, .30f);
             Cards[index].Apply(player.Stats);
             data.nextWave = WaveNumber + 1;
             if (!DifficultyScaler.IsBossWave(WaveNumber))
@@ -230,6 +236,7 @@ namespace ATM.Gameplay
         {
             if (Phase != RunPhase.ChoosingCard ||
                 !data.upgrades.TryReroll(WaveNumber, player.Stats, data.gold, out UpgradeCard[] offer)) return;
+            RunAudio.Play(Cue.Roll, .28f);
             Cards = offer;
             RefreshGold();
             hud.ShowCards(Cards, player.Stats);
@@ -238,6 +245,7 @@ namespace ATM.Gameplay
         private void DropGold(Enemy enemy)
         {
             if (Phase != RunPhase.Playing) return;
+            RunAudio.Play(Cue.Defeat, .19f, .16f);
             data.kills++;
             var drop = Instantiate(goldDrop, enemy.transform.position, Quaternion.identity);
             drop.Initialize(this, player.transform, Gold.Reward(WaveNumber, profile.Level(Training.Bounty)));
@@ -247,6 +255,7 @@ namespace ATM.Gameplay
         internal void Collect(GoldPickup drop)
         {
             if (Phase != RunPhase.Playing || !drops.Remove(drop)) return;
+            RunAudio.Play(Cue.Coin, .21f, .095f);
             data.gold.Credit(drop.Amount);
             Destroy(drop.gameObject);
             RefreshGold();
@@ -274,6 +283,8 @@ namespace ATM.Gameplay
             Phase = RunPhase.GameOver;
             Cards = null;
             SuspendCombat();
+            RunAudio.Patrol(0);
+            RunAudio.Play(escaped ? Cue.Escape : Cue.Loss, .39f);
             long score = escaped ? data.gold.Balance : 0;
             if (escaped) profile.Bank(data.id, score);
             hud.ShowResult(escaped, score, WaveNumber, data.kills, data.gold, data.playedSeconds);

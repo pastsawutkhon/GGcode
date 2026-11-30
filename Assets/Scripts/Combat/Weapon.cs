@@ -51,6 +51,7 @@ namespace ATM.Gameplay
                 if (Vector2.Dot(fromMuzzle, forward) > .25f)
                     forward = fromMuzzle.normalized;
             }
+            RunAudio.Play(Cue.Shot, .32f, 0f);
             FireVolley(owner, muzzle.position, forward, stats);
             if (muzzle == firePoint2)
             {

@@ -34,7 +34,7 @@ namespace ATM.Gameplay
                 remaining = windup;
                 direction = offset.normalized;
                 Show(true);
-                chargeSound.Play();
+                RunAudio.Charge(chargeSound);
             }
             Body.linearVelocity = Vector2.zero;
             if (aiming && remaining > .4f && offset.sqrMagnitude > .0001f)
@@ -53,6 +53,7 @@ namespace ATM.Gameplay
             {
                 aiming = false;
                 remaining = .16f;
+                RunAudio.Play(Cue.Laser, .40f, .12f);
                 if (victim != null) victim.TakeDamage(Stats.AttackDamage);
             }
             Vector2 end = origin + direction * distance;

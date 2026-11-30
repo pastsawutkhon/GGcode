@@ -72,6 +72,7 @@ namespace ATM.Gameplay
             {
                 dashDirection = moveInput == Vector2.zero ? aimDirection : moveInput;
                 dashLeft = .16f;
+                RunAudio.Play(Cue.Dash, .29f);
                 player.Protect(player.Stats.DashProtection);
             }
         }
