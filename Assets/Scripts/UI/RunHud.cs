@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace ATM.Gameplay
 {
-    public sealed class RunHud : MonoBehaviour
+    public sealed partial class RunHud : MonoBehaviour
     {
         [SerializeField] private TMP_Text waveLabel;
         [SerializeField] private TMP_Text gameGoldLabel;
@@ -73,6 +73,7 @@ namespace ATM.Gameplay
         internal void Initialize(GameRunManager runManager)
         {
             run = runManager;
+            InitializeGuideControls();
             characterButton.onClick.AddListener(() => ShowCharacter(menuProfile));
             backButton.onClick.AddListener(() => ShowMenu(menuProfile));
             escapeButton.onClick.AddListener(run.Escape);
@@ -94,6 +95,7 @@ namespace ATM.Gameplay
 
         internal void ShowMenu(PrecinctProfile profile)
         {
+            if (guidePage != null) guidePage.SetActive(false);
             menuProfile = profile;
             characterPage.SetActive(false);
             inGamePanel.SetActive(false);
@@ -171,6 +173,7 @@ namespace ATM.Gameplay
         internal void ShowWave(int number)
         {
             ReleaseSnapshot();
+            pauseShortcut.gameObject.SetActive(true);
             waveLabel.text = $"WAVE   {number:00}";
             inGamePanel.SetActive(true);
             cardPanel.SetActive(false);
@@ -201,6 +204,7 @@ namespace ATM.Gameplay
             inGamePanel.SetActive(false);
             ReleaseSnapshot();
             if (pauseDrawer != null) pauseDrawer.gameObject.SetActive(false);
+            pauseShortcut.gameObject.SetActive(false);
             outcomeTitle.text = escaped ? "ESCAPE SUCCESS" : "GAME OVER";
             scoreLabel.text = "00000";
             scoreCounter.Set(score);
@@ -276,7 +280,7 @@ namespace ATM.Gameplay
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && run != null)
+            if (keyboard != null && keyboard.tabKey.wasPressedThisFrame && run != null)
             {
                 run.TogglePause();
                 return;

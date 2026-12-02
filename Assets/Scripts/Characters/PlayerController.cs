@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace ATM.Gameplay
 {
@@ -129,7 +131,12 @@ namespace ATM.Gameplay
 
             // A quick press can be released before LateUpdate on the same frame.
             if (Time.frameCount != enabledFrame && (mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame))
-                player.TryFire(aimDirection, aimPoint);
+            {
+                var pointer = EventSystem.current?.currentInputModule as UnityEngine.InputSystem.UI.InputSystemUIInputModule;
+                var hovered = pointer?.GetLastRaycastResult(mouse.deviceId).gameObject;
+                if (hovered == null || hovered.GetComponentInParent<Button>() == null)
+                    player.TryFire(aimDirection, aimPoint);
+            }
         }
     }
 }

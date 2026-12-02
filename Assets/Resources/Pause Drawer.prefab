@@ -1841,7 +1841,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'RESUME   [ESC]'
+  m_text: 'RESUME   [TAB]'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8912c30b32478f0498851ab36538bb50, type: 2}
   m_sharedMaterial: {fileID: 2348213790470933602, guid: 8912c30b32478f0498851ab36538bb50, type: 2}
@@ -3822,7 +3822,7 @@ GameObject:
   - component: {fileID: 4247758546912714174}
   - component: {fileID: 4428830843821463997}
   m_Layer: 0
-  m_Name: 'RESUME   [ESC]'
+  m_Name: 'RESUME   [TAB]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
